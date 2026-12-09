@@ -269,7 +269,7 @@ if(form){
   form.addEventListener('submit',async e=>{
     const d=new FormData(form);
     const selectedSeason=String(d.get('season')||'').toLowerCase();
-    if(/winter/.test(selectedSeason) && !form.hasAttribute('data-winter-enquiry')){
+    if(/winter/.test(selectedSeason)){
       e.preventDefault();
       location.href=winterUrl;
       return;
