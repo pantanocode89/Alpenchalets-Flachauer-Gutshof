@@ -17,7 +17,7 @@ function viennaSeason(){
   return month>=11||month<=4?'winter':'summer';
 }
 const seasonalPreview=new URLSearchParams(location.search).get('season');
-const activeSeason=['summer','winter'].includes(seasonalPreview)?seasonalPreview:viennaSeason();
+const activeSeason=document.documentElement.dataset.season||(['summer','winter'].includes(seasonalPreview)?seasonalPreview:viennaSeason());
 document.documentElement.dataset.season=activeSeason;
 if(activeSeason==='winter'){
   const mobileSeason=innerWidth<=700;
@@ -30,19 +30,19 @@ if(activeSeason==='winter'){
   document.querySelectorAll('.open-floorplan[data-image*="lageplan-sommer"]').forEach(plan=>{plan.dataset.image=homePlan;const image=plan.querySelector('img');if(image)image.src=homePlan});
   if(chaletHeader)chaletHeader.style.setProperty('background-image',`url("assets/images/chalets-header-real-room-winter-v2${mobileSeason?'-mobile':''}.webp")`,'important');
   if(comfortHeader)comfortHeader.style.setProperty('background-image',`url("assets/images/comfort-header-chalet-winter-v2${mobileSeason?'-mobile':''}.webp")`,'important');
+  if(restaurantImage)restaurantImage.alt='Flachauer Gutshof im Winter';
   if(restaurantImage)restaurantImage.src=`assets/images/restaurant-gutshof-winter-v2${mobileSeason?'-mobile':''}.webp`;
 }
-if(['summer','winter'].includes(seasonalPreview)){
+if(window.acSeasonalHref){
   document.querySelectorAll('a[href]').forEach(link=>{
-    const raw=link.getAttribute('href');
-    if(!raw||raw.startsWith('#')||raw.startsWith('mailto:')||raw.startsWith('tel:'))return;
-    const url=new URL(raw,location.href);
-    const last=url.pathname.split('/').pop()||'';
-    if(url.origin!==location.origin||(!url.pathname.endsWith('.html')&&last.includes('.')))return;
-    url.searchParams.set('season',seasonalPreview);
-    link.href=url.pathname+url.search+url.hash;
+    const href=link.getAttribute('href');
+    const seasonalHref=window.acSeasonalHref(href);
+    if(seasonalHref!==href)link.setAttribute('href',seasonalHref);
   });
 }
+document.querySelectorAll('[data-gallery-season]').forEach(item=>{
+  if(item.dataset.gallerySeason!==activeSeason)item.remove();
+});
 const homeSlides=document.querySelectorAll('.hero-slide[data-rotating-hero]');
 if(activeSeason==='winter'&&homeSlides.length){
   homeSlides[0].style.setProperty('background-image',innerWidth<=700?"url('assets/images/hero-option-winter-mobile.webp')":"url('assets/images/hero-option-winter.webp')",'important');
@@ -146,11 +146,6 @@ mobileBackToTop.addEventListener('click',event=>{event.preventDefault();window.s
 menuToggle.addEventListener('click',()=>{const open=document.body.classList.toggle('menu-open');menuToggle.setAttribute('aria-expanded',String(open))});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open');menuToggle.setAttribute('aria-expanded','false')}));
 let heroTimer;
-function heroViennaTime(){
-  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Vienna',month:'numeric',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date());
-  const read=type=>Number(parts.find(part=>part.type===type)?.value||0);
-  return{month:read('month'),hour:read('hour')};
-}
 function updateHeroImages(){
   const mobile=innerWidth<=700;
   slides.forEach(slide=>{
@@ -160,10 +155,7 @@ function updateHeroImages(){
 }
 function showTimedHero(){
   if(!slides.length)return;
-  const preview=new URLSearchParams(location.search);
-  const vienna=heroViennaTime();
-  const forcedSeason=preview.get('season');
-  const winter=forcedSeason==='winter'||(forcedSeason!=='summer'&&(vienna.month>=11||vienna.month<=4));
+  const winter=activeSeason==='winter';
   const period=winter?'winter':'day';
   updateHeroImages();
   let next=slides.findIndex(slide=>slide.dataset.period===period);
@@ -594,9 +586,7 @@ function acReceptionResolve(message){
   };
 }
 function acReceptionSeasonalHref(href){
-  if(/^https?:/.test(href)||href.includes('#'))return href;
-  const season=new URLSearchParams(location.search).get('season');
-  return season?href+'?season='+encodeURIComponent(season):href;
+  return window.acSeasonalHref?.(href)??href;
 }
 function acReceptionAddMessage(text,type='bot',actions=[],lang=document.documentElement.lang){
   if(!butlerMessages)return;

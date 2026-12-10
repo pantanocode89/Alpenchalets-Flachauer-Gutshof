@@ -5,17 +5,13 @@ function viennaSeason(){
   return month>=11||month<=4?'winter':'summer';
 }
 const seasonalPreview=new URLSearchParams(location.search).get('season');
-const activeSeason=['summer','winter'].includes(seasonalPreview)?seasonalPreview:viennaSeason();
+const activeSeason=document.documentElement.dataset.season||(['summer','winter'].includes(seasonalPreview)?seasonalPreview:viennaSeason());
 document.documentElement.dataset.season=activeSeason;
-if(['summer','winter'].includes(seasonalPreview)){
+if(window.acSeasonalHref){
   document.querySelectorAll('a[href]').forEach(link=>{
-    const raw=link.getAttribute('href');
-    if(!raw||raw.startsWith('#')||raw.startsWith('mailto:')||raw.startsWith('tel:'))return;
-    const url=new URL(raw,location.href);
-    const last=url.pathname.split('/').pop()||'';
-    if(url.origin!==location.origin||(!url.pathname.endsWith('.html')&&last.includes('.')))return;
-    url.searchParams.set('season',seasonalPreview);
-    link.href=url.pathname+url.search+url.hash;
+    const href=link.getAttribute('href');
+    const seasonalHref=window.acSeasonalHref(href);
+    if(seasonalHref!==href)link.setAttribute('href',seasonalHref);
   });
 }
 const detailPage=location.pathname.split('/').pop();

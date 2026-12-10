@@ -2,9 +2,25 @@
   try{
     const page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
     const month=Number(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Vienna',month:'numeric'}).format(new Date()));
-    const forced=page==='sommer.html'?'summer':page==='winter.html'?'winter':null;
-    const season=forced||(month>=11||month<=4?'winter':'summer');
-    document.documentElement.dataset.season=season;    const stored=localStorage.getItem('alpenchalets-language');
+    const pageSeasons={'sommer.html':'summer','winter.html':'winter'};
+    const requested=new URLSearchParams(location.search).get('season');
+    const season=pageSeasons[page]||(['summer','winter'].includes(requested)?requested:(month>=11||month<=4?'winter':'summer'));
+    document.documentElement.dataset.season=season;
+
+    window.acSeasonalHref=href=>{
+      if(!href||href.startsWith('#'))return href;
+      const url=new URL(href,location.href);
+      const target=url.pathname.split('/').pop();
+      if(url.origin!==location.origin||(target&&!target.endsWith('.html')))return href;
+      const explicit=url.searchParams.get('season');
+      const targetSeason=pageSeasons[target]||(['summer','winter'].includes(explicit)?explicit:season);
+      if(explicit===targetSeason)return href;
+      url.searchParams.set('season',targetSeason);
+      return url.pathname+url.search+url.hash;
+    };
+
+    let stored;
+    try{stored=localStorage.getItem('alpenchalets-language')}catch{}
     const cookie=document.cookie.match(/(?:^|;\s*)alpenchalets-language=(de|en)(?:;|$)/)?.[1];
     const lang=stored==='en'||stored==='de'?stored:(cookie||'de');
     document.documentElement.lang=lang;
