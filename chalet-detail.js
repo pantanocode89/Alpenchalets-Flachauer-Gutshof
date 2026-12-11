@@ -4,8 +4,7 @@ function viennaSeason(){
   const month=Number(parts.find(part=>part.type==='month')?.value||1);
   return month>=11||month<=4?'winter':'summer';
 }
-const seasonalPreview=new URLSearchParams(location.search).get('season');
-const activeSeason=document.documentElement.dataset.season||(['summer','winter'].includes(seasonalPreview)?seasonalPreview:viennaSeason());
+const activeSeason=viennaSeason();
 document.documentElement.dataset.season=activeSeason;
 if(window.acSeasonalHref){
   document.querySelectorAll('a[href]').forEach(link=>{

@@ -2,22 +2,13 @@
   try{
     const page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
     const month=Number(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Vienna',month:'numeric'}).format(new Date()));
-    const pageSeasons={'sommer.html':'summer','winter.html':'winter'};
-    const requested=new URLSearchParams(location.search).get('season');
-    const season=pageSeasons[page]||(['summer','winter'].includes(requested)?requested:(month>=11||month<=4?'winter':'summer'));
+    // Season rule: November-April = winter, May-October = summer (Vienna time).
+    // It applies to every page, regardless of URL parameters or the page visited.
+    const season=month>=11||month<=4?'winter':'summer';
     document.documentElement.dataset.season=season;
 
-    window.acSeasonalHref=href=>{
-      if(!href||href.startsWith('#'))return href;
-      const url=new URL(href,location.href);
-      const target=url.pathname.split('/').pop();
-      if(url.origin!==location.origin||(target&&!target.endsWith('.html')))return href;
-      const explicit=url.searchParams.get('season');
-      const targetSeason=pageSeasons[target]||(['summer','winter'].includes(explicit)?explicit:season);
-      if(explicit===targetSeason)return href;
-      url.searchParams.set('season',targetSeason);
-      return url.pathname+url.search+url.hash;
-    };
+    // Links no longer carry a season; the date alone decides.
+    window.acSeasonalHref=href=>href;
 
     let stored;
     try{stored=localStorage.getItem('alpenchalets-language')}catch{}

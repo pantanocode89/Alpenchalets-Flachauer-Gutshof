@@ -23,9 +23,7 @@ function viennaSeason(){
 const seasonalPage=location.pathname.split('/').pop()||'index.html';
 // The location page must display all of its copy immediately, without scroll fade-ins.
 if(seasonalPage==='lage.html')document.documentElement.classList.add('ac-navigation-settled');
-const seasonalPreview=new URLSearchParams(location.search).get('season');
-const forcedSeason=seasonalPage==='sommer.html'?'summer':seasonalPage==='winter.html'?'winter':null;
-const activeSeason=document.documentElement.dataset.season||(forcedSeason||(['summer','winter'].includes(seasonalPreview)?seasonalPreview:viennaSeason()));
+const activeSeason=viennaSeason();
 if(window.acSeasonalHref){
   document.querySelectorAll('a[href]').forEach(link=>{
     const href=link.getAttribute('href');
