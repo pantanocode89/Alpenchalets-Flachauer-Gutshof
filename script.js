@@ -36,7 +36,7 @@ if(activeSeason==='winter'){
 if(window.acSeasonalHref){
   document.querySelectorAll('a[href]').forEach(link=>{
     const href=link.getAttribute('href');
-    const seasonalHref=window.acSeasonalHref(href,{allowSeasonSwitch:link.hasAttribute('data-season-switch')});
+    const seasonalHref=window.acSeasonalHref(href);
     if(seasonalHref!==href)link.setAttribute('href',seasonalHref);
   });
 }
