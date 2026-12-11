@@ -218,6 +218,16 @@ faqItems.forEach(item=>{
 });
 
 const form=document.querySelector('#contactForm');
+
+// The summer-page CTA shares the booking hub and always opens its direct-booking tab.
+document.querySelectorAll('a[data-cms-text="sommer-text-019"]').forEach(link=>{
+  const url=new URL(link.href,location.href);
+  if(url.origin!==location.origin)return;
+  url.searchParams.set('season','summer');
+  url.searchParams.set('tab','direct');
+  link.href=url.pathname+url.search+url.hash;
+});
+
 if(form){
   const params=new URLSearchParams(location.search);
   if(params.get('season')==='summer') form.elements.season.selectedIndex=0;
