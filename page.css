@@ -82,22 +82,6 @@ html{scroll-behavior:auto}.page-header{backdrop-filter:none;-webkit-backdrop-fil
 
 .form.winter-selected>*{display:none!important}.form.winter-selected .winter-booking-message{display:grid!important;gap:18px;padding:30px;background:#fff;border:1px solid var(--line)}.winter-booking-message h3{margin:0;font-size:clamp(1.8rem,4vw,2.7rem)}.winter-booking-message p{margin:0}.winter-booking-message .btn{justify-self:start}
 
-/* Shared summer booking page: a URL-addressable enquiry and direct-booking choice. */
-.summer-booking-hero{min-height:52vh}
-.summer-booking-wrap{max-width:980px}
-.summer-booking-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 auto 28px;padding:8px;background:#ece9e0;border:1px solid rgba(89,97,65,.16);border-radius:18px}
-.summer-booking-tab{min-height:58px;padding:12px 16px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
-.summer-booking-tab.is-active{background:var(--green);color:#fff;box-shadow:0 7px 16px rgba(50,57,37,.18)}
-.summer-booking-tab:focus-visible{outline:3px solid rgba(89,97,65,.42);outline-offset:2px}
-.summer-booking-panel{width:100%}
-.summer-booking-panel-intro{margin:0 0 22px}
-.summer-booking-panel-intro .kicker{margin:0 0 7px;color:var(--green-dark)}
-.summer-booking-panel-intro h3{margin:0;font-size:clamp(1.75rem,4vw,2.65rem);line-height:1.12}
-.hugo-booking-console{overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 18px 55px rgba(41,44,31,.08)}
-.hugo-booking-console iframe{display:block;width:100%;min-height:920px;border:0;background:#fff}
-.winter-booking-fallback .inquiry-intro{max-width:760px;text-align:left}
-@media(max-width:600px){.summer-booking-tabs{gap:7px;margin-bottom:20px;padding:6px;border-radius:14px}.summer-booking-tab{min-height:56px;padding:10px 8px;font-size:.92rem;line-height:1.15}.summer-booking-panel-intro{margin-bottom:18px}.hugo-booking-console iframe{min-height:1040px}.summer-booking-hero{min-height:46vh}}
-
 /* One consistent pill CTA style on every content page. */
 .btn{
   min-height:52px!important;
