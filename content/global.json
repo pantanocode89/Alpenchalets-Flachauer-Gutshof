@@ -5,5 +5,9 @@
     "email": "info@alpenchalets.at",
     "address": "Grießenkarweg 417, 5542 Flachau, Österreich"
   },
-  "seasonalHeroes": []
+  "seasonalHeroes": [],
+  "booking": {
+    "hugo": "https://booking.s15.hotellogin.cloud/customer/alpenchalets/booking.php?",
+    "sunweb": "https://www.sunweb.de/skiurlaub/osterreich/ski-amade/salzburger-sportwelt-ski-amade/flachau/alpenchalets-flachauer-gutshof-kurz-und-wochenreisen"
+  }
 }

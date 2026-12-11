@@ -18,6 +18,24 @@ function viennaSeason(){
 }
 const activeSeason=viennaSeason();
 document.documentElement.dataset.season=activeSeason;
+// Winter: Sunweb first, and summer is offered as early booking for the coming summer.
+if(activeSeason==='winter'){
+  const viennaNow=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Vienna',year:'numeric',month:'numeric'}).formatToParts(new Date());
+  const viennaYear=Number(viennaNow.find(part=>part.type==='year')?.value);
+  const summerYear=Number(viennaNow.find(part=>part.type==='month')?.value)>=11?viennaYear+1:viennaYear;
+  document.querySelectorAll('.hero-buttons,.final-booking-actions').forEach(row=>{
+    const summer=row.querySelector('a[href^="urlaubsanfrage.html?season=summer"]');
+    const winter=row.querySelector('a.booking-link');
+    if(!summer||!winter)return;
+    row.insertBefore(winter,summer);
+    const label=summer.querySelector('[data-i18n]');
+    if(!label||!summerYear)return;
+    label.removeAttribute('data-i18n');
+    label.dataset.de=`Sommer ${summerYear}`;
+    label.dataset.en=`Summer ${summerYear}`;
+    label.textContent=label.dataset.de;
+  });
+}
 if(activeSeason==='winter'){
   const mobileSeason=innerWidth<=700;
   const homeHero=document.querySelector('.hero-slide:not([data-rotating-hero])');

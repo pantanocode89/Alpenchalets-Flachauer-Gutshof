@@ -3618,3 +3618,10 @@ collections:
               - {label: Telefon, name: phone, widget: string, required: true}
               - {label: E-Mail, name: email, widget: string, required: true}
               - {label: Adresse, name: address, widget: string, required: true}
+          - label: "Buchung (Urlaubsanfrage)"
+            name: booking
+            widget: object
+            required: false
+            fields:
+              - {label: "HUGO Sommerbuchung (Link)", name: hugo, widget: string, required: false, pattern: ['https://.+', 'Bitte eine vollständige https://-Adresse eingeben.']}
+              - {label: "Sunweb Winterbuchung (Link)", name: sunweb, widget: string, required: false, pattern: ['https://.+', 'Bitte eine vollständige https://-Adresse eingeben.']}
