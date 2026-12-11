@@ -7,13 +7,15 @@
     const season=pageSeasons[page]||(['summer','winter'].includes(requested)?requested:(month>=11||month<=4?'winter':'summer'));
     document.documentElement.dataset.season=season;
 
-    window.acSeasonalHref=href=>{
+    // Seasonal-routing invariant: ordinary navigation never changes the active
+    // date-based season. Only an explicitly marked seasonal action may do so.
+    window.acSeasonalHref=(href,{allowSeasonSwitch=false}={})=>{
       if(!href||href.startsWith('#'))return href;
       const url=new URL(href,location.href);
       const target=url.pathname.split('/').pop();
       if(url.origin!==location.origin||(target&&!target.endsWith('.html')))return href;
       const explicit=url.searchParams.get('season');
-      const targetSeason=pageSeasons[target]||(['summer','winter'].includes(explicit)?explicit:season);
+      const targetSeason=pageSeasons[target]||(allowSeasonSwitch&&['summer','winter'].includes(explicit)?explicit:season);
       if(explicit===targetSeason)return href;
       url.searchParams.set('season',targetSeason);
       return url.pathname+url.search+url.hash;
