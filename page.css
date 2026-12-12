@@ -1269,3 +1269,5 @@ footer img.footer-logo,
 .booking-inquiry{margin-top:56px}.booking-hub-hidden{display:none!important}
 .summer-booking-overlay{position:fixed;inset:0;z-index:1000;overflow:auto;background:#f7f5f0;padding:24px}.summer-booking-overlay[hidden]{display:none}.summer-booking-panel{width:min(1180px,100%);margin:0 auto}.summer-booking-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 18px}.summer-booking-toolbar-actions{display:flex;flex-wrap:wrap;gap:10px}.summer-booking-panel iframe{display:block;width:100%;min-height:980px;border:0;background:#fff}
 @media(max-width:700px){.season-options-grid{grid-template-columns:1fr}.summer-booking-overlay{padding:12px}.summer-booking-toolbar{align-items:flex-start;flex-direction:column}.summer-booking-toolbar-actions{width:100%}.summer-booking-toolbar-actions .btn{flex:1 1 auto}.summer-booking-panel iframe{min-height:1050px}.booking-inquiry{margin-top:40px}}
+.booking-step-actions{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:700px){.booking-step-actions{display:grid;width:100%}.booking-step-actions .btn,.booking-step[data-booking-step="winter"] .btn{width:100%}}
