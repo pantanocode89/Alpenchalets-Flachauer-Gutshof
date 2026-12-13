@@ -1289,3 +1289,17 @@ footer img.footer-logo,
 .minigolf-card .actions{margin-top:16px}
 .minigolf-plan-thumb img{object-fit:contain!important;background:#fff}
 .minigolf-card .restaurant-family-copy>.btn{margin-top:16px}
+
+/* Urlaubsanfrage: two equal season cards (winter -> Sunweb, summer -> Sofort buchen / Anfrage). */
+.booking-hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:8px}
+.season-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(53,59,39,.14);border-radius:18px;background:#fffdf8;box-shadow:0 18px 44px rgba(36,37,31,.08);transition:box-shadow .3s ease,border-color .3s ease}
+.season-card.is-highlighted{border-color:#4d573d;box-shadow:0 0 0 2px rgba(77,87,61,.35),0 18px 44px rgba(36,37,31,.1)}
+.season-card-image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.season-card-body{display:flex;flex-direction:column;flex:1;padding:26px 28px 28px}
+.season-card-kicker{margin:0 0 8px!important;font-size:.76rem!important;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6b6d5c!important}
+.season-card h3{margin:0 0 10px;font-size:1.6rem;line-height:1.15}
+.season-card-body>p:not(.season-card-kicker){margin:0 0 22px}
+.season-card-actions{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.season-card-link{padding:0;border:0;background:none;font:inherit;font-size:.95rem;color:#4d573d;cursor:pointer;border-bottom:1px solid currentColor;line-height:1.4}
+.season-card-link:hover{color:#303329}
+@media(max-width:760px){.booking-hub{grid-template-columns:1fr}.season-card-body{padding:22px}.season-card-actions .btn{width:100%;text-align:center}}

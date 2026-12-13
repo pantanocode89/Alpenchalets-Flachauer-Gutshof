@@ -1,6 +1,6 @@
 /* Urlaubsanfrage booking hub.
- * Season cards: winter -> Sunweb, summer -> choice between HUGO online booking and the enquiry form.
- * URL options: ?season=summer|winter  &tab=direct|inquiry  &chalet=4-zimmer|5-zimmer
+ * Two season cards: winter -> Sunweb, summer -> "Sofort buchen" (HUGO overlay) or the enquiry form.
+ * URL options: ?season=summer|winter (highlights a card)  &tab=direct|inquiry  &chalet=4-zimmer|5-zimmer
  * The HUGO address lives here once; it can be overridden in the CMS (Globale Inhalte -> Buchung). */
 (()=>{
 const init=()=>{
@@ -9,8 +9,6 @@ const init=()=>{
   if(!hub)return;
   const inquiry=document.getElementById('summerInquiry');
   const form=document.getElementById('contactForm');
-  const steps={winter:hub.querySelector('[data-booking-step="winter"]'),summer:hub.querySelector('[data-booking-step="summer"]')};
-  const seasonButtons=[...hub.querySelectorAll('[data-hub-season]')];
   const tabButtons=[...hub.querySelectorAll('[data-summer-tab]')];
   const hugoUrl=()=>{const url=window.acCmsGlobal?.booking?.hugo;return /^https:\/\//.test(url||'')?url:DEFAULT_HUGO;};
   const sunweb=window.acCmsGlobal?.booking?.sunweb;
@@ -34,29 +32,23 @@ const init=()=>{
   closeButton.addEventListener('click',closeDirect);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)closeDirect();});
 
-  let season=null,tab=null;
+  // Two season cards side by side: winter -> Sunweb, summer -> "Sofort buchen" (HUGO) or the enquiry form below.
+  const cards=[...hub.querySelectorAll('.season-card')];
+  let tab=null;
   function syncUrl(push){
     const url=new URL(location.href);
-    season?url.searchParams.set('season',season):url.searchParams.delete('season');
+    url.searchParams.delete('season');
     tab?url.searchParams.set('tab',tab):url.searchParams.delete('tab');
     const next=url.pathname+url.search+url.hash;
     if(next!==location.pathname+location.search+location.hash)history[push?'pushState':'replaceState'](null,'',next);
   }
-  function render(){
-    seasonButtons.forEach(b=>{const on=b.dataset.hubSeason===season;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));});
-    tabButtons.forEach(b=>{const on=b.dataset.summerTab===tab;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));});
-    steps.winter.hidden=season!=='winter';
-    steps.summer.hidden=season!=='summer';
-    inquiry.hidden=!(season==='summer'&&tab==='inquiry');
-  }
-  function setSeason(value,{push=false,sync=true}={}){season=value==='winter'?'winter':value==='summer'?'summer':null;if(season!=='summer')tab=null;render();if(sync)syncUrl(push);}
+  function render(){inquiry.hidden=tab!=='inquiry';}
   function setTab(value,{push=false,scroll=false}={}){
-    tab=['direct','inquiry'].includes(value)?value:null;if(tab)season='summer';
+    tab=['direct','inquiry'].includes(value)?value:null;
     render();syncUrl(push);
     if(tab==='direct')openDirect();
     if(tab==='inquiry'&&scroll)inquiry.scrollIntoView({behavior:'smooth',block:'start'});
   }
-  seasonButtons.forEach(b=>b.addEventListener('click',()=>setSeason(b.dataset.hubSeason,{push:true})));
   tabButtons.forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.summerTab,{push:true,scroll:true})));
   document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setTimeout(labelOverlay,0)));
 
@@ -65,19 +57,20 @@ const init=()=>{
 
   function fromUrl(){
     const params=new URLSearchParams(location.search);
-    const wanted=params.get('season');
     const wantedTab=params.get('tab');
-    const contactResult=params.get('contact');
     if(!overlay.hidden&&wantedTab!=='direct'){overlay.hidden=true;document.body.style.overflow='';}
-    if(['direct','inquiry'].includes(wantedTab)){season='summer';tab=wantedTab;render();if(tab==='direct')openDirect();return;}
-    if(contactResult){season='summer';tab='inquiry';render();return;}
-    tab=null;
-    // Without a parameter the current site season is preselected; the address stays clean.
-    setSeason(['summer','winter'].includes(wanted)?wanted:(document.documentElement.dataset.season==='summer'?'summer':'winter'),{sync:false});
+    tab=['direct','inquiry'].includes(wantedTab)?wantedTab:(params.get('contact')?'inquiry':null);
+    render();
+    if(tab==='direct')openDirect();
+    // Coming from "Sommer buchen" / "Winter buchen": gently highlight that season's card.
+    const wanted=params.get('season');
+    cards.forEach(c=>c.classList.toggle('is-highlighted',c.dataset.hubSeason===wanted));
   }
   window.addEventListener('popstate',fromUrl);
   fromUrl();
-  if(tab==='inquiry'&&new URLSearchParams(location.search).get('tab')==='inquiry')requestAnimationFrame(()=>inquiry.scrollIntoView({block:'start'}));
+  const wantedSeason=new URLSearchParams(location.search).get('season');
+  if(tab==='inquiry')requestAnimationFrame(()=>inquiry.scrollIntoView({block:'start'}));
+  else if(wantedSeason)requestAnimationFrame(()=>hub.scrollIntoView({block:'center'}));
 };
 // Start after the CMS content and page.js are ready, so CMS links and translations are applied.
 Promise.resolve(window.acCmsProtectedReady).catch(()=>{}).then(init);
