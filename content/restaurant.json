@@ -32,12 +32,25 @@
     "restaurant-text-019": {
       "de": "Direkt vor dem Flachauer Gutshof liegt ein großer Spielplatz mit verschiedenen Aktivitäten für Kinder. Von der Restaurantterrasse aus haben Eltern den Spielplatz gut im Blick.",
       "en": "A large playground with varied activities for children is located directly in front of Flachauer Gutshof. Parents have a good view of the playground from the restaurant terrace."
+    },
+    "restaurant-text-020": {
+      "de": "Adventure Minigolf direkt neben der Terrasse",
+      "en": "Adventure mini golf right next to the terrace"
+    },
+    "restaurant-text-021": {
+      "de": "Ab Mai 2027 entsteht direkt beim Flachauer Gutshof ein Adventure Minigolf mit 18 Bahnen – ideal vor oder nach dem Essen und von der Terrasse aus gut im Blick.",
+      "en": "From May 2027, an 18-hole adventure mini golf course opens right at Flachauer Gutshof – ideal before or after your meal and easy to keep an eye on from the terrace."
+    },
+    "restaurant-text-022": {
+      "de": "Mehr erfahren →",
+      "en": "Learn more →"
     }
   },
   "translations": {},
   "media": {
     "restaurant-image-001": "assets/images/Flachauer Gutshof_September_2k25_print-37.jpg",
-    "restaurant-image-002": "assets/images/Foto 24.07.26, 11 07 55(1).png"
+    "restaurant-image-002": "assets/images/Foto 24.07.26, 11 07 55(1).png",
+    "restaurant-image-003": "assets/images/adventure-minigolf-visualisierung-800.webp"
   },
   "links": {
     "restaurant-url-001": "https://www.alpenchalets.at/restaurant.html",

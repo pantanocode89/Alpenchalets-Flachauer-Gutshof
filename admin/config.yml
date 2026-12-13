@@ -2125,6 +2125,48 @@ collections:
                 fields:
                   - {label: Deutsch, name: de, widget: text}
                   - {label: English, name: en, widget: text}
+              - label: "Adventure Minigolf – Adventure Minigolf beim Flachauer Gutshof"
+                name: sommer-text-031
+                widget: object
+                fields:
+                  - {label: Deutsch, name: de, widget: text}
+                  - {label: English, name: en, widget: text}
+              - label: "Adventure Minigolf – Ab Mai 2027 wartet direkt beim Flachauer Gutshof u"
+                name: sommer-text-032
+                widget: object
+                fields:
+                  - {label: Deutsch, name: de, widget: text}
+                  - {label: English, name: en, widget: text}
+              - label: "Adventure Minigolf – Bahnen"
+                name: sommer-text-033
+                widget: object
+                fields:
+                  - {label: Deutsch, name: de, widget: text}
+                  - {label: English, name: en, widget: text}
+              - label: "Adventure Minigolf – Direkt beim Restaurant"
+                name: sommer-text-034
+                widget: object
+                fields:
+                  - {label: Deutsch, name: de, widget: text}
+                  - {label: English, name: en, widget: text}
+              - label: "Adventure Minigolf – Für die ganze Familie"
+                name: sommer-text-035
+                widget: object
+                fields:
+                  - {label: Deutsch, name: de, widget: text}
+                  - {label: English, name: en, widget: text}
+              - label: "Adventure Minigolf – Plan der 18 Bahnen ansehen ↗"
+                name: sommer-text-036
+                widget: object
+                fields:
+                  - {label: Deutsch, name: de, widget: text}
+                  - {label: English, name: en, widget: text}
+              - label: "Adventure Minigolf – Visualisierung – die tatsächliche Gestaltung kann "
+                name: sommer-text-037
+                widget: object
+                fields:
+                  - {label: Deutsch, name: de, widget: text}
+                  - {label: English, name: en, widget: text}
           - label: "Bilder"
             name: media
             widget: object
@@ -2134,6 +2176,7 @@ collections:
               - {label: "Bild 3", name: sommer-image-003, widget: image, required: true}
               - {label: "Bild 4", name: sommer-image-004, widget: image, required: true}
               - {label: "Bild 5", name: sommer-image-005, widget: image, required: true}
+              - {label: "Bild 6 (Adventure Minigolf)", name: sommer-image-006, widget: image, required: true}
           - label: "Seitenkopf"
             name: heroes
             widget: object
@@ -2294,12 +2337,31 @@ collections:
                 fields:
                   - {label: Deutsch, name: de, widget: text}
                   - {label: English, name: en, widget: text}
+              - label: "Adventure Minigolf – Adventure Minigolf direkt neben der Terrasse"
+                name: restaurant-text-020
+                widget: object
+                fields:
+                  - {label: Deutsch, name: de, widget: text}
+                  - {label: English, name: en, widget: text}
+              - label: "Adventure Minigolf – Ab Mai 2027 entsteht direkt beim Flachauer Gutshof"
+                name: restaurant-text-021
+                widget: object
+                fields:
+                  - {label: Deutsch, name: de, widget: text}
+                  - {label: English, name: en, widget: text}
+              - label: "Adventure Minigolf – Mehr erfahren →"
+                name: restaurant-text-022
+                widget: object
+                fields:
+                  - {label: Deutsch, name: de, widget: text}
+                  - {label: English, name: en, widget: text}
           - label: "Bilder"
             name: media
             widget: object
             fields:
               - {label: "Bild 1", name: restaurant-image-001, widget: image, required: true}
               - {label: "Bild 2", name: restaurant-image-002, widget: image, required: true}
+              - {label: "Bild 3 (Adventure Minigolf)", name: restaurant-image-003, widget: image, required: true}
           - label: "Seitenkopf"
             name: heroes
             widget: object
@@ -2714,6 +2776,30 @@ collections:
                 fields:
                   - {label: Deutsch, name: de, widget: text}
                   - {label: English, name: en, widget: text}
+              - label: "Adventure Minigolf – Adventure Minigolf beim Flachauer Gutshof"
+                name: lage-text-076
+                widget: object
+                fields:
+                  - {label: Deutsch, name: de, widget: text}
+                  - {label: English, name: en, widget: text}
+              - label: "Adventure Minigolf – Ab Mai 2027 liegt das neue Adventure Minigolf mit "
+                name: lage-text-077
+                widget: object
+                fields:
+                  - {label: Deutsch, name: de, widget: text}
+                  - {label: English, name: en, widget: text}
+              - label: "Adventure Minigolf – Plan ansehen ↗"
+                name: lage-text-078
+                widget: object
+                fields:
+                  - {label: Deutsch, name: de, widget: text}
+                  - {label: English, name: en, widget: text}
+              - label: "Adventure Minigolf – Mehr zum Minigolf →"
+                name: lage-text-079
+                widget: object
+                fields:
+                  - {label: Deutsch, name: de, widget: text}
+                  - {label: English, name: en, widget: text}
           - label: "Bilder"
             name: media
             widget: object
@@ -2721,6 +2807,7 @@ collections:
               - {label: "Bild 1", name: lage-image-002, widget: image, required: true}
               - {label: "Bild 2", name: lage-image-003, widget: image, required: true}
               - {label: "Bild 3", name: lage-image-004, widget: image, required: true}
+              - {label: "Bild 4 (Adventure Minigolf)", name: lage-image-005, widget: image, required: true}
           - label: "Seitenkopf"
             name: heroes
             widget: object

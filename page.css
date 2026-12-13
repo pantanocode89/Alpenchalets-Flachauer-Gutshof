@@ -1274,3 +1274,18 @@ footer img.footer-logo,
 /* Summer actions sit under the Sommer card (right column), winter under the Winter card. */
 @media(min-width:701px){.booking-step[data-booking-step="summer"]{width:calc(50% - 6px);margin-left:auto}}
 @media(min-width:1000px){.booking-step[data-booking-step="summer"] .booking-step-actions{flex-wrap:nowrap;width:100%}.booking-step[data-booking-step="summer"] .booking-step-actions .btn{flex:1 1 0;min-width:0;padding-left:14px;padding-right:14px;white-space:nowrap}}
+
+/* Adventure Minigolf (Sommer, Restaurant, Lage) */
+.minigolf-badge{display:inline-block;margin:0 0 14px;padding:6px 14px;border-radius:999px;background:#efe6cf;color:#5a4a1c;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.minigolf-badge.is-open{background:var(--green);color:#fff}
+.minigolf-facts{list-style:none;padding:0;margin:20px 0 6px;display:flex;flex-wrap:wrap;gap:10px}
+.minigolf-facts li{padding:8px 16px;border:1px solid rgba(89,97,65,.25);border-radius:999px;background:#fff;font-weight:600;font-size:.95rem}
+.minigolf-facts strong{color:var(--green);margin-right:2px}
+.minigolf-figure{margin:0}
+.minigolf-zoom,.minigolf-plan-thumb{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in;font:inherit}
+.minigolf-figure .photo{aspect-ratio:16/10!important}
+.minigolf-figure figcaption{margin-top:8px;font-size:.82rem;color:#6b6d63}
+.minigolf-card{margin-top:28px}
+.minigolf-card .actions{margin-top:16px}
+.minigolf-plan-thumb img{object-fit:contain!important;background:#fff}
+.minigolf-card .restaurant-family-copy>.btn{margin-top:16px}
