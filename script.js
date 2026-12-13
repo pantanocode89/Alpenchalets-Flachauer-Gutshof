@@ -24,7 +24,7 @@ if(activeSeason==='winter'){
   const viennaYear=Number(viennaNow.find(part=>part.type==='year')?.value);
   const summerYear=Number(viennaNow.find(part=>part.type==='month')?.value)>=11?viennaYear+1:viennaYear;
   document.querySelectorAll('.hero-buttons,.final-booking-actions').forEach(row=>{
-    const summer=row.querySelector('a[href^="urlaubsanfrage.html?season=summer"]');
+    const summer=row.querySelector('a[data-hugo-open]');
     const winter=row.querySelector('a.booking-link');
     if(!summer||!winter)return;
     row.insertBefore(winter,summer);

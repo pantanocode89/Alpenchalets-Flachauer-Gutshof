@@ -935,3 +935,12 @@ html body .modal > .modal-close::after,html body .image-modal .modal-close::afte
   html body .playground-feature.has-minigolf>.playground-slideshow{aspect-ratio:auto!important;height:100%!important;min-height:100%!important}
   html body .playground-feature.has-minigolf>.playground-slideshow>img{object-fit:cover!important}
 }
+
+/* Summer online booking overlay (hugo.js) – same look on every page. */
+.summer-booking-overlay{position:fixed;inset:0;z-index:2000;overflow:auto;background:#f7f5f0;padding:24px}
+.summer-booking-overlay[hidden]{display:none!important}
+.summer-booking-panel{width:min(1180px,100%);margin:0 auto}
+.summer-booking-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 18px}
+.summer-booking-toolbar-actions{display:flex;flex-wrap:wrap;gap:10px}
+.summer-booking-panel iframe{display:block;width:100%;min-height:980px;border:0;background:#fff}
+@media(max-width:700px){.summer-booking-overlay{padding:12px}.summer-booking-toolbar{align-items:flex-start;flex-direction:column}.summer-booking-toolbar-actions{width:100%}.summer-booking-toolbar-actions .btn{flex:1 1 auto}.summer-booking-panel iframe{min-height:1050px}}
