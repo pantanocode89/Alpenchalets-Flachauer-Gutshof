@@ -56,7 +56,8 @@ const seasonalHero=document.querySelector('.page-hero,.legal-hero');
 const seasonalDesktopImage=window.acCmsHero?.(activeSeason,seasonalHeroes[seasonalPage]?.[activeSeason])||seasonalHeroes[seasonalPage]?.[activeSeason];
 const seasonalMobileImage=seasonalDesktopImage?.replace(/\.webp$/,'-mobile.webp');
 const seasonalImage=innerWidth<=700&&seasonalMobileAssets.has(seasonalMobileImage)?seasonalMobileImage:seasonalDesktopImage;
-if(seasonalPage!=='galerie.html'&&seasonalHero&&seasonalImage){
+// Sommer and Winter use a header slideshow; their first slide is already shown by language-preload.js.
+if(seasonalPage!=='galerie.html'&&seasonalPage!=='sommer.html'&&seasonalPage!=='winter.html'&&seasonalHero&&seasonalImage){
   seasonalHero.style.setProperty('background-image',`url("${seasonalImage}")`,'important');
   seasonalHero.dataset.season=activeSeason;
 }
@@ -380,7 +381,8 @@ mountFunspace();
     const start=()=>{
       if(started)return;
       started=true;delete host.dataset.slideshowLoading;host.dataset.slideshowReady='true';host.classList.add(className);
-      host.style.setProperty('background-image','none','important');
+      // Keep the header image underneath until the first slide is painted, so there is no dark blink.
+      requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>host.style.setProperty('background-image','none','important'),400)));
       if(slides.length<2)return;
       let active=0;window.setInterval(()=>{slides[active].classList.remove('active');active=(active+1)%slides.length;slides[active].classList.add('active')},2500);
     };
