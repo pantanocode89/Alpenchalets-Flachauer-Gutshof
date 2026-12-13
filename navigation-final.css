@@ -883,3 +883,55 @@ footer img.footer-logo,
     text-align: left !important;
   }
 }
+
+/* One close button for every lightbox and map: same circle, white X exactly in the middle. */
+html body .modal > .modal-close,
+html body .image-modal .modal-close,
+html body .route-map-close{
+  position:fixed!important;top:max(18px,env(safe-area-inset-top))!important;right:max(18px,env(safe-area-inset-right))!important;
+  left:auto!important;bottom:auto!important;box-sizing:border-box!important;
+  width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;flex:0 0 46px!important;
+  margin:0!important;padding:0!important;display:block!important;
+  border:1px solid rgba(255,255,255,.38)!important;border-radius:50%!important;
+  background:rgba(35,39,29,.82)!important;color:transparent!important;
+  font-size:0!important;line-height:0!important;text-indent:-9999px;overflow:hidden;
+  box-shadow:0 8px 28px rgba(0,0,0,.24)!important;transform:none!important;z-index:1002!important;cursor:pointer!important;
+}
+html body .route-map-close{position:relative!important;top:auto!important;right:auto!important;z-index:1!important}
+html body .modal > .modal-close::before,html body .modal > .modal-close::after,
+html body .image-modal .modal-close::before,html body .image-modal .modal-close::after,
+html body .route-map-close::before,html body .route-map-close::after{
+  content:""!important;position:absolute!important;left:50%!important;top:50%!important;
+  width:18px!important;height:2px!important;margin:0!important;border:0!important;border-radius:2px!important;
+  background:#fff!important;transform-origin:center!important;
+}
+html body .modal > .modal-close::before,html body .image-modal .modal-close::before,html body .route-map-close::before{transform:translate(-50%,-50%) rotate(45deg)!important}
+html body .modal > .modal-close::after,html body .image-modal .modal-close::after,html body .route-map-close::after{transform:translate(-50%,-50%) rotate(-45deg)!important}
+@media(hover:hover) and (pointer:fine){
+  html body .modal > .modal-close:hover,html body .image-modal .modal-close:hover,html body .route-map-close:hover{background:#596141!important;border-color:#fff!important}
+}
+@media(max-width:600px){
+  html body .modal > .modal-close,html body .image-modal .modal-close{top:max(12px,env(safe-area-inset-top))!important;right:max(12px,env(safe-area-inset-right))!important}
+  html body .modal > .modal-close,html body .image-modal .modal-close,html body .route-map-close{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;flex-basis:42px!important}
+}
+
+/* Adventure Minigolf as part of the family / comfort card (no duplicate card). */
+.minigolf-badge{display:inline-block;margin:0 0 12px;padding:6px 14px;border-radius:999px;background:#efe6cf;color:#5a4a1c;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.3}
+.minigolf-badge.is-open{background:#596141;color:#fff}
+.minigolf-inline{margin-top:26px;padding-top:24px;border-top:1px solid rgba(89,97,65,.18)}
+.minigolf-inline h4{margin:0 0 10px;font-size:1.3rem;line-height:1.2;color:#303329}
+.minigolf-inline p{margin:0}
+.minigolf-thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px;margin:18px 0 16px}
+.minigolf-thumb{position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;margin:0;border:1px solid rgba(89,97,65,.18);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;font:inherit}
+.minigolf-thumb img{display:block;width:100%!important;height:100%!important;object-fit:cover!important;transition:transform .35s ease}
+.minigolf-thumb.is-plan img{object-fit:contain!important;padding:4px;background:#fff}
+.minigolf-thumb:hover img{transform:scale(1.04)}
+.minigolf-thumb span{position:absolute;left:8px;bottom:8px;padding:3px 10px;border-radius:999px;background:rgba(35,39,29,.8);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.5}
+.minigolf-more{display:inline-block;color:#596141;font-weight:700;text-decoration:none;border-bottom:1px solid currentColor}
+.minigolf-more:hover{color:#303329}
+.restaurant-family-card.has-minigolf .arrival-card{align-items:stretch}
+.restaurant-family-card.has-minigolf .restaurant-family-image{height:100%;min-height:320px;object-fit:cover}
+@media(min-width:701px){
+  html body .playground-feature.has-minigolf>.playground-slideshow{aspect-ratio:auto!important;height:100%!important;min-height:100%!important}
+  html body .playground-feature.has-minigolf>.playground-slideshow>img{object-fit:cover!important}
+}

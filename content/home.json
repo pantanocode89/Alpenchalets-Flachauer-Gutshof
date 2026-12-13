@@ -244,6 +244,18 @@
     "home-text-068": {
       "de": "zu.",
       "en": "."
+    },
+    "home-minigolf-01": {
+      "de": "Adventure Minigolf beim Flachauer Gutshof",
+      "en": "Adventure mini golf at Flachauer Gutshof"
+    },
+    "home-minigolf-02": {
+      "de": "Ab Mai 2027 liegt das neue Adventure Minigolf mit 18 Bahnen direkt neben der Restaurantterrasse des Flachauer Gutshofs – über den Gehweg zum Flachauer Gutshof nur wenige Schritte von den Chalets entfernt.",
+      "en": "From May 2027, the new 18-hole adventure mini golf course is located right next to the restaurant terrace of Flachauer Gutshof – just a few steps from the chalets via the footpath to Flachauer Gutshof."
+    },
+    "home-minigolf-03": {
+      "de": "Mehr zum Minigolf →",
+      "en": "More about mini golf →"
     }
   },
   "translations": {
@@ -658,7 +670,9 @@
     "home-image-025": "assets/images/winter-page-hero.jpg",
     "home-image-026": "assets/images/Flachauer-Gutshof_September_2k25_print-48.jpg",
     "home-image-027": "assets/images/Foto 24.07.26, 09 36 33(1).png",
-    "home-image-028": "assets/images/lageplan-sommer-2026-landscape.png"
+    "home-image-028": "assets/images/lageplan-sommer-2026-landscape.png",
+    "home-minigolf-image-01": "assets/images/adventure-minigolf-visualisierung-800.webp",
+    "home-minigolf-image-02": "assets/images/adventure-minigolf-plan-760.webp"
   },
   "links": {
     "home-url-001": "https://www.alpenchalets.at/",

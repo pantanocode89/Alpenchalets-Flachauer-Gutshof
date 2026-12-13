@@ -77,31 +77,31 @@
       "de": "Sommer Card Aktivitäten ansehen (PDF) ↗",
       "en": "View Summer Card activities (PDF) ↗"
     },
-    "sommer-text-031": {
+    "sommer-minigolf-01": {
       "de": "Adventure Minigolf beim Flachauer Gutshof",
       "en": "Adventure mini golf at Flachauer Gutshof"
     },
-    "sommer-text-032": {
+    "sommer-minigolf-02": {
       "de": "Ab Mai 2027 wartet direkt beim Flachauer Gutshof unser neuer Adventure Minigolf: 18 abwechslungsreiche Bahnen mit Wasserläufen, Brücke und musikalischen Hindernissen – nur wenige Schritte von den Alpenchalets entfernt. Ideal für Familien, Freunde und einen entspannten Nachmittag vor oder nach dem Essen.",
       "en": "From May 2027, our new adventure mini golf opens right at Flachauer Gutshof: 18 varied holes with streams, a bridge and musical obstacles – just a few steps from the Alpenchalets. Perfect for families, friends and a relaxed afternoon before or after a meal."
     },
-    "sommer-text-033": {
+    "sommer-minigolf-03": {
       "de": "Bahnen",
       "en": "holes"
     },
-    "sommer-text-034": {
+    "sommer-minigolf-04": {
       "de": "Direkt beim Restaurant",
       "en": "Right by the restaurant"
     },
-    "sommer-text-035": {
+    "sommer-minigolf-05": {
       "de": "Für die ganze Familie",
       "en": "For the whole family"
     },
-    "sommer-text-036": {
+    "sommer-minigolf-06": {
       "de": "Plan der 18 Bahnen ansehen ↗",
       "en": "View the 18-hole layout ↗"
     },
-    "sommer-text-037": {
+    "sommer-minigolf-07": {
       "de": "Visualisierung – die tatsächliche Gestaltung kann abweichen.",
       "en": "Visualisation – the final design may differ."
     }
@@ -113,7 +113,7 @@
     "sommer-image-003": "assets/images/18-flachau-sommer-card-erlebniswandern-1.jpg",
     "sommer-image-004": "assets/images/18-flachau-sommer-card-kinderspiel-foot-darts-1.jpg",
     "sommer-image-005": "assets/images/18-flachau-sommer-card-lagerfeuer-1.jpg",
-    "sommer-image-006": "assets/images/adventure-minigolf-visualisierung.webp"
+    "sommer-minigolf-image-01": "assets/images/adventure-minigolf-visualisierung.webp"
   },
   "links": {
     "sommer-url-001": "https://www.alpenchalets.at/sommer.html"
